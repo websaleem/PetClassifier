@@ -1,25 +1,52 @@
 # Pet Image Classifier
-This repository contains python project code and associated files for the RMIT's AI Programming with Python Nanodegree program conducted by Udacity. This repository consists of all the corresponding image labels, sample images for testing and various coding exercises to complete the course.
 
-## Table Of Contents
+Project code for the "Classifying Pet Images" project in RMIT's AI Programming with Python Nanodegree (conducted by Udacity). It classifies images with three pretrained CNN architectures and compares how well each one tells dogs from non-dogs and identifies dog breeds.
 
-### Tutorial Notebooks
-* No revisions
+The true label of each image comes from its filename (`Golden_retriever_05182.jpg` is a golden retriever), so no separate label file is needed.
 
-### Programming Project
-* [Intro to Python Project - Classifying Pet Images:](https://github.com/websaleem/pet-image-classifier/tree/master/project-classify-pet-images "Pet Image Classifier Project") Determine which CNN architecture model works best at classifying images of dogs and their breeds.
+## Contents
 
-### NumPy and Pandas Mini-Projects
-* No revisions 
+| File | Purpose |
+|------|---------|
+| `check_images.py` | Entry point: runs the whole pipeline and prints the results |
+| `get_input_args.py` | Command-line arguments |
+| `get_pet_labels.py` | Builds the true labels from the image filenames |
+| `classify_images.py` | Classifies each image and compares it with its label |
+| `adjust_results4_isadog.py` | Marks each label and classification as dog / not dog, using `dognames.txt` |
+| `calculates_results_stats.py` | Computes the summary percentages |
+| `print_results.py` | Prints the summary and, optionally, the misclassifications |
+| `classifier.py` | Loads the pretrained model and classifies one image |
+| `test_classifier.py` | Small script that exercises `classifier.py` on its own |
+| `print_functions_for_lab_checks.py` | Course-provided checks for each step |
+| `dognames.txt` | Dog breed names used to decide whether a label is a dog |
+| `imagenet1000_clsid_to_human.txt` | ImageNet class id to name mapping |
+| `pet_images/` | 40 sample images (dogs and other animals) |
+| `uploaded_images/` | 4 extra test images |
+| `*_pet-images.txt`, `*_uploaded-images.txt` | Saved output of each model on each image folder |
 
-### Matplotlib
-* No revisions 
+## Running
+
+```bash
+pip3 install -r requirements.txt
+
+python check_images.py --dir pet_images/ --arch vgg --dogfile dognames.txt
+```
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `--dir` | `pet_images/` | Folder of images to classify |
+| `--arch` | `vgg` | Model: `resnet` (ResNet-18), `alexnet` (AlexNet) or `vgg` (VGG-16) |
+| `--dogfile` | `dognames.txt` | File of dog breed names |
+
+To run all three models and save each output to a text file:
+
+```bash
+sh run_models_batch.sh            # on pet_images/
+sh run_models_batch_uploaded.sh   # on uploaded_images/
+```
+
+The pretrained weights are downloaded by torchvision on first use.
 
 ## Dependencies
 
-Each directory has a `requirements.txt` describing the minimal dependencies required to run the notebooks in that directory.
-
-### pip
-
-To install these dependencies with pip, you can issue `pip3 install -r requirements.txt`.
-
+`torch`, `torchvision` and `Pillow`, listed in `requirements.txt`. `classifier.py` loads weights with the `weights=` API, which needs torchvision 0.13 or later.
